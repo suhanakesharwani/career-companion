@@ -1,11 +1,11 @@
 import axios from "axios";
+import { API_URL } from "../config";
 
 const API = axios.create({
-  baseURL: "https://career-companion-backend-uhlf.onrender.com",
-  withCredentials: true,   // ⭐ VERY IMPORTANT
+  baseURL: API_URL,
+  withCredentials: true,
 });
 
-// REGISTER
 export const register = (username, email, password) => {
   return API.post("register/", {
     username,
@@ -14,7 +14,6 @@ export const register = (username, email, password) => {
   });
 };
 
-// LOGIN
 export const login = (email, password) => {
   return API.post("login/", {
     email,
@@ -22,12 +21,10 @@ export const login = (email, password) => {
   });
 };
 
-// REFRESH TOKEN
 export const refreshToken = () => {
   return API.post("refresh/");
 };
 
-// LOGOUT
 export const logout = () => {
   return API.post("logout/");
 };

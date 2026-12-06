@@ -1,13 +1,9 @@
+import { WS_URL } from "../config";
+
 let socket = null;
 
 export const connectSocket = () => {
-  const protocol =
-    window.location.protocol === "https:" ? "wss://" : "ws://";
-
-  const host = "career-companion-backend-uhlf.onrender.com";
-
-  socket = new WebSocket(`${protocol}${host}/ws/interview/`);
-
+  socket = new WebSocket(`${WS_URL}/ws/interview/`);
   return socket;
 };
 
