@@ -1,6 +1,6 @@
 
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import './App.css'
+
 
 import LandingPage from "./components/Core/Landing/LandingPage";
 import Register from "./components/AuthForm/Register/Register";
@@ -23,7 +23,7 @@ function App() {
 
   return (
     <>
-    {/* <Connect/> */}
+    
     <Router>
       <Background />
       <Routes>
