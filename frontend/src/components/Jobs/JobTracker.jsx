@@ -1,10 +1,9 @@
 import { useEffect, useState, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../../services/api";
 import React from "react";
-axios.defaults.withCredentials = true;
 
-const API = "https://career-companion-backend-uhlf.onrender.com";
+
 
 const STATUS_CONFIG = {
   "not applied": { label: "Not Applied", color: "#444",    bg: "#1A1A24", dot: "#555" },
@@ -353,7 +352,7 @@ export default function JobTracker() {
    
     setLoading(true);
     try {
-      const res = await axios.get(`${API}/application-tracker/job-application/`, );
+      const res = await api.get("/application-tracker/job-application/");
       setJobs(Array.isArray(res.data) ? res.data : res.data.results || []);
     } catch { setJobs([]); }
     setLoading(false);
@@ -376,7 +375,7 @@ export default function JobTracker() {
     const payload = { ...form };
     if (!payload.date_applied) delete payload.date_applied;
     if (!payload.deadline) delete payload.deadline;
-    await axios.post(`${API}/application-tracker/job-application/`, payload);
+    await api.post("/application-tracker/job-application/", payload);
     setForm({ ...EMPTY_FORM });
     fetchJobs();
   };
@@ -391,7 +390,7 @@ export default function JobTracker() {
     const payload = { ...editForm };
     if (!payload.date_applied) delete payload.date_applied;
     if (!payload.deadline) delete payload.deadline;
-    await axios.patch(`${API}/application-tracker/job-application/${editingJob}/`, payload);
+    await api.patch(`/application-tracker/job-application/${editingJob}/`, payload);
     setEditingJob(null);
     fetchJobs();
   };

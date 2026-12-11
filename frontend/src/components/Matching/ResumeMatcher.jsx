@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
-axios.defaults.withCredentials = true;
+import api from "../../services/api";
 
 const style = `
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
@@ -204,8 +203,8 @@ export default function ResumeMatcher() {
       formData.append("jd_text", jdText);
 
       try {
-          const res = await axios.post(
-              "https://career-companion-backend-uhlf.onrender.com/matching/",
+          const res = await api.post(
+              "/matching/",
               formData,
               { withCredentials: true }
           );
