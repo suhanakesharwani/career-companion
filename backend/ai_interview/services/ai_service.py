@@ -1,12 +1,11 @@
 import httpx
 import os
-import asyncio
 from asgiref.sync import async_to_sync
 
 
 API_URL = "https://api.groq.com/openai/v1/chat/completions"
 API_KEY = os.getenv("GROQ_API_KEY")
-MODEL_NAME = "llama-3.1-8b-instant"
+MODEL_NAME = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 
 HEADERS = {
     "Authorization": f"Bearer {API_KEY}",
@@ -14,7 +13,6 @@ HEADERS = {
 }
 
 async def query_ai(prompt, system_prompt="You are a professional interviewer."):
-    """Core async function to handle AI requests."""
     try:
         async with httpx.AsyncClient() as client:
             resp = await client.post(
@@ -26,19 +24,21 @@ async def query_ai(prompt, system_prompt="You are a professional interviewer."):
                         {"role": "system", "content": system_prompt},
                         {"role": "user", "content": prompt},
                     ],
-                    "max_tokens": 200,
+                    "max_tokens": 600,
+                    "reasoning_effort": "low",
                 },
                 timeout=60.0,
             )
             if resp.status_code != 200:
+                print(f"[Groq] {resp.status_code}: {resp.text[:300]}")
                 return "AI unavailable"
-            
+
             data = resp.json()
-            return data["choices"][0]["message"]["content"]
-    except Exception:
+            return data["choices"][0]["message"]["content"] or "AI unavailable"
+    except Exception as e:
+        print(f"[Groq] error: {e}")
         return "AI unavailable"
 
-# --- Async Methods for WebSockets ---
 
 async def generate_question_async(role, level):
     system = "Give ONLY the question. No intro. Max 2 sentences. Theory only."
@@ -69,9 +69,7 @@ async def evaluate_answer_async(question, answer):
 
 
 def generate_question(role, level):
-    """Sync wrapper for HTTP views."""
     return async_to_sync(generate_question_async)(role, level)
 
 def evaluate_answer(question, answer):
-    """Sync wrapper for HTTP views."""
     return async_to_sync(evaluate_answer_async)(question, answer)
