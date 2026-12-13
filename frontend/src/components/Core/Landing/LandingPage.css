@@ -94,7 +94,7 @@
   padding: 40px 0;
 }
 
-.card {
+.landing-card {
   background: #111118;
   border: 1px solid #1E1E2C;
   border-radius: 20px;
@@ -102,18 +102,18 @@
   transition: 0.25s;
 }
 
-.card:hover {
+.landing-card:hover {
   transform: translateY(-4px);
   border-color: #C8FF57;
 }
 
-.card h3 {
+.landing-card h3 {
   font-family: 'Syne', sans-serif;
   font-size: 1.2rem;
   margin-bottom: 10px;
 }
 
-.card p {
+.landing-card p {
   color: #777;
   font-size: 0.95rem;
   line-height: 1.6;
@@ -169,6 +169,6 @@
   font-size: 0.85rem;
 }
 
-.card {
+.landing-card {
   animation: fadeUp 0.4s ease both;
 }

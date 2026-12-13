@@ -36,22 +36,22 @@ export default function Landing() {
 
           {/* FEATURES */}
           <section className="features">
-            <div className="card">
+            <div className="landing-card">
               <h3>Resume–JD Matcher</h3>
               <p>Analyze skill gaps and match percentage instantly.</p>
             </div>
 
-            <div className="card">
+            <div className="landing-card">
               <h3>Application Tracker</h3>
               <p>Track all job applications with status and deadlines.</p>
             </div>
 
-            <div className="card">
+            <div className="landing-card">
               <h3>Interview Prep</h3>
               <p>Practice technical and HR questions confidently.</p>
             </div>
 
-            <div className="card">
+            <div className="landing-card">
               <h3>Ai Powered Interviews</h3>
               <p>Practice interviews and get AI-powered feedback.</p>
             </div>
