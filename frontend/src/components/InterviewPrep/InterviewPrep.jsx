@@ -111,17 +111,11 @@ export default function InterviewPrep() {
 
   const dashRef = useRef(null);
 
-  /* FETCH ROLES — merge API data with guaranteed Data Scientist card */
+    /* FETCH ROLES */
   const fetchRoles = useCallback(async () => {
     try {
       const res = await api.get(`${API}/roles/`);
-      const apiRoles = res.data;
-      // Ensure Data Scientist is always present
-      const hasDS = apiRoles.some(r => r.name.toLowerCase().includes("data scientist"));
-      if (!hasDS) {
-        apiRoles.push({ id: "__ds__", name: "Data Scientist", description: "ML, statistics, Python, SQL, and more.", _placeholder: true });
-      }
-      setRoles(apiRoles);
+      setRoles(res.data);
     } catch (err) { console.error(err); }
   }, []);
 
@@ -155,7 +149,7 @@ export default function InterviewPrep() {
     setLoading(false);
   };
 
-  useEffect(() => { fetchRoles(); fetchCalendar(); }, []);
+    useEffect(() => { fetchRoles(); fetchCalendar(); }, [fetchRoles, fetchCalendar]);
 
   /* DERIVED STATS */
   const totalTodos = topicsData.reduce((s, d) => s + d.todos.length, 0);
