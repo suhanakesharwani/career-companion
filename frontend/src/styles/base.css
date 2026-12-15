@@ -19,3 +19,16 @@
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+.app-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 65vw at 50% 40%, rgba(0, 20, 70, 0.3), rgba(0, 0, 0, 0)),
+    #0A0A0F;
+}
