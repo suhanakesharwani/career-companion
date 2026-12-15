@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { connectSocket, getSocket } from "../../utils/socket";
+import { connectSocket } from "../../utils/socket";
 import "./AiInterview.css";
 
 /* ─── Sub-components ─────────────────────────────────────── */

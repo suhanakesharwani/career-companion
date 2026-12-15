@@ -1,14 +1,8 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import api from "../../services/api";
 import "./ResumeMatcher.css";
 
-
 export default function ResumeMatcher() {
-  
-  const navigate = useNavigate();
-
-
   const [resume, setResume] = useState(null);
   const [jdText, setJdText] = useState("");
   const [error, setError] = useState("");

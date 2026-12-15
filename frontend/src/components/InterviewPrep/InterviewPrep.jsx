@@ -68,23 +68,6 @@ function TopicBar({ topic, idx, completedCount, totalCount, onClick, selected })
   );
 }
 
-function HeatmapCell({ entry, isToday }) {
-  let cls = "ip-hm-cell";
-  if (entry) {
-    const n = entry.tasks_completed;
-    if (n >= 8) cls += " lv4";
-    else if (n >= 5) cls += " lv3";
-    else if (n >= 2) cls += " lv2";
-    else if (n >= 1) cls += " lv1";
-  }
-  if (isToday) cls += " today";
-  return (
-    <div className={cls}>
-      {entry && <span className="ip-hm-tooltip">{entry.date}: {entry.tasks_completed} tasks</span>}
-    </div>
-  );
-}
-
 function WeeklyBar({ calendar }) {
   const days = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
   const today = new Date();
@@ -190,16 +173,6 @@ export default function InterviewPrep() {
     return streak;
   })();
 
-  const heatmapDays = (() => {
-    const days = [];
-    const today = new Date();
-    for (let i = 89; i >= 0; i--) {
-      const d = new Date(today); d.setDate(today.getDate() - i);
-      const key = d.toISOString().slice(0, 10);
-      days.push({ key, entry: calendar.find(c => c.date === key) || null, isToday: i === 0 });
-    }
-    return days;
-  })();
 
   const totalCalTasks = calendar.reduce((s, c) => s + c.tasks_completed, 0);
   const selectedTopic = selectedTopicIdx !== null ? topicsData[selectedTopicIdx] : null;
