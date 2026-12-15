@@ -93,7 +93,6 @@ const AiInterview = () => {
 
   const [connected, setConnected] = useState(false);
   const [isListening, setIsListening] = useState(false);
-  const [isAiSpeaking, setIsAiSpeaking] = useState(false);
   const [userAnswer, setUserAnswer] = useState("");
 
   const recognitionRef = useRef(null);
@@ -188,16 +187,8 @@ const AiInterview = () => {
   /* ─── SPEAK AI QUESTION ─── */
   const speak = (text) => {
     window.speechSynthesis.cancel();
-
     const speech = new SpeechSynthesisUtterance(text);
-
-    speech.onstart = () => setIsAiSpeaking(true);
-    speech.onend = () => setIsAiSpeaking(false);
-    speech.onerror = () => setIsAiSpeaking(false);
-
     window.speechSynthesis.speak(speech);
-
-    setTimeout(() => setIsAiSpeaking(false), 15000);
   };
 
   /* ─── START INTERVIEW ─── */

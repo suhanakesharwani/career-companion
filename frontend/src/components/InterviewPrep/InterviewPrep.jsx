@@ -196,32 +196,22 @@ export default function InterviewPrep() {
   const toggleTodo = async (topicIdx, todoId, currentlyCompleted) => {
     const newState = !currentlyCompleted;
 
-    // Optimistic UI update
     setTopicsData(prev => prev.map((d, i) =>
       i !== topicIdx ? d : { ...d, todos: d.todos.map(t => t.id === todoId ? { ...t, completed: newState } : t) }
     ));
-    // Update weekly bar immediately
-    if (newState) {
+
+    // Unchecking is local only: the backend has no endpoint for it
+    if (!newState) return;
+
+    try {
       await api.post(`${API}/todos/${todoId}/complete/`, {});
       fetchCalendar();
+    } catch (err) {
+      console.error(err);
+      setTopicsData(prev => prev.map((d, i) =>
+        i !== topicIdx ? d : { ...d, todos: d.todos.map(t => t.id === todoId ? { ...t, completed: false } : t) }
+      ));
     }
-
-    if (newState) {
-      // Completing → call API
-      try {
-        await api.post(`${API}/todos/${todoId}/complete/`, {});
-        // Sync calendar from server to stay accurate
-        fetchCalendar();
-      } catch (err) {
-        console.error(err);
-        // Revert
-        setTopicsData(prev => prev.map((d, i) =>
-          i !== topicIdx ? d : { ...d, todos: d.todos.map(t => t.id === todoId ? { ...t, completed: false } : t) }
-        ));
-        // bumpCalendarToday(-1);
-      }
-    }
-    // Uncompleting: backend has no endpoint, state is already toggled locally above
   };
 
   return (
