@@ -177,20 +177,7 @@ export default function InterviewPrep() {
   const totalCalTasks = calendar.reduce((s, c) => s + c.tasks_completed, 0);
   const selectedTopic = selectedTopicIdx !== null ? topicsData[selectedTopicIdx] : null;
 
-  /* Optimistically bump/decrement today's calendar entry */
-  const bumpCalendarToday = (delta) => {
-    const todayKey = new Date().toISOString().slice(0, 10);
-    setCalendar(prev => {
-      const exists = prev.find(c => c.date === todayKey);
-      if (exists) {
-        return prev.map(c => c.date === todayKey
-          ? { ...c, tasks_completed: Math.max(0, c.tasks_completed + delta) }
-          : c
-        );
-      }
-      return delta > 0 ? [...prev, { date: todayKey, tasks_completed: delta }] : prev;
-    });
-  };
+  
 
   /* TOGGLE A TODO — complete or uncomplete locally + API for completion */
   const toggleTodo = async (topicIdx, todoId, currentlyCompleted) => {
