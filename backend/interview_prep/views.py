@@ -34,7 +34,12 @@ def get_topics(request, role_id):
 @permission_classes([IsAuthenticated])
 def get_todos(request, topic_id):
     todos = Todo.objects.filter(topic_id=topic_id).order_by("order_index")
-    serializer = TodoSerializer(todos, many=True)
+    completed_ids = set(
+        UserTodoProgress.objects.filter(
+            user=request.user, completed=True, todo__topic_id=topic_id
+        ).values_list("todo_id", flat=True)
+    )
+    serializer = TodoSerializer(todos, many=True, context={"completed_ids": completed_ids})
     return Response(serializer.data)
 
 
