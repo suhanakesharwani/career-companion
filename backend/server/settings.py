@@ -111,7 +111,13 @@ if not DEBUG:
     MIDDLEWARE = [m for m in MIDDLEWARE if 'debug_toolbar' not in m]
     INSTALLED_APPS = [a for a in INSTALLED_APPS if 'debug_toolbar' not in a]
 
+EMAIL_TIMEOUT = 10
 
+BREVO_API_KEY = os.getenv("BREVO_API_KEY", "").strip()
+if BREVO_API_KEY:
+    INSTALLED_APPS.append("anymail")
+    EMAIL_BACKEND = "anymail.backends.brevo.EmailBackend"
+    ANYMAIL = {"BREVO_API_KEY": BREVO_API_KEY}
 ROOT_URLCONF = 'server.urls'
 
 TEMPLATES = [
