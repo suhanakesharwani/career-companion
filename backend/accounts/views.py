@@ -126,7 +126,7 @@ class ForgotPasswordView(APIView):
             send_mail(
                 subject="Reset Your Password",
                 message=f"Click the link to reset your password: {reset_link}",
-                from_email="your_email@gmail.com",
+                from_email=None,
                 recipient_list=[email],
             )
         except User.DoesNotExist:
