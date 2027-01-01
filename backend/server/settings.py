@@ -236,6 +236,7 @@ REST_FRAMEWORK={
     "DEFAULT_THROTTLE_RATES": {
         "user": "100/min",
         "anon": "10/min",
+        "demo": "10/hour",
     },
 }
 from datetime import timedelta

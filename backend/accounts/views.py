@@ -13,6 +13,15 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from .serializers import RegisterSerializer
 from .authentication import CookieJWTAuthentication
 from .tokens import token_generator
+from rest_framework.throttling import ScopedRateThrottle
+from .demo import MAX_DEMO_USERS, create_demo_user, demo_user_count, purge_old_demo_users
+
+COOKIE_OPTIONS = {"httponly": True, "secure": True, "samesite": "None"}
+
+
+def set_auth_cookies(response, refresh):
+    response.set_cookie("access_token", str(refresh.access_token), **COOKIE_OPTIONS)
+    response.set_cookie("refresh_token", str(refresh), **COOKIE_OPTIONS)
 
 # ---------------- Registration ----------------
 class RegisterView(generics.CreateAPIView):
@@ -46,24 +55,11 @@ class LoginView(APIView):
 
         # Generate JWT tokens
         refresh = RefreshToken.for_user(user)
-        access_token = str(refresh.access_token)
-
         response = Response({"message": "Login successful"})
-        response.set_cookie(
-            key="access_token",
-            value=access_token,
-            httponly=True,
-            secure=True,
-            samesite="None"
-        )
-        response.set_cookie(
-            key="refresh_token",
-            value=str(refresh),
-            httponly=True,
-            secure=True,
-            samesite="None"
-        )
+        set_auth_cookies(response, refresh)
         return response
+
+    
 # ---------------- Token Refresh ----------------
 class RefreshView(APIView):
     permission_classes = [AllowAny]
@@ -156,3 +152,22 @@ class ResetPasswordView(APIView):
 
         except:
             return Response({"error": "Invalid request"}, status=400)
+
+
+
+# ---------------- Demo Login ----------------
+class DemoLoginView(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "demo"
+
+    def post(self, request):
+        purge_old_demo_users()
+        if demo_user_count() >= MAX_DEMO_USERS:
+            return Response({"error": "The demo is busy. Please try again shortly."}, status=503)
+
+        user = create_demo_user()
+        response = Response({"message": "Demo login successful"})
+        set_auth_cookies(response, RefreshToken.for_user(user))
+        return response
