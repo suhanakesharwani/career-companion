@@ -127,3 +127,25 @@
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
+
+.demo-btn {
+  width: 100%;
+  margin-top: 10px;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 100px;
+  padding: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Syne', sans-serif;
+}
+.demo-btn:hover { background: var(--accent); color: var(--bg); }
+.demo-btn:disabled { opacity: 0.6; cursor: wait; }
+.login-hint {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: #777;
+  text-align: center;
+}

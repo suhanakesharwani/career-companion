@@ -15,6 +15,10 @@ export const login = (email, password) => {
   });
 };
 
+export const demoLogin = () => {
+  return api.post("demo-login/", null, { timeout: 90000 });
+};
+
 export const refreshToken = () => {
   return api.post("refresh/");
 };

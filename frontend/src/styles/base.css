@@ -32,3 +32,16 @@
     radial-gradient(circle 65vw at 50% 40%, rgba(0, 20, 70, 0.3), rgba(0, 0, 0, 0)),
     #0A0A0F;
 }
+
+.demo-banner {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  z-index: 50;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  background: var(--surface);
+  color: #9a9aa5;
+  font-size: 0.75rem;
+}
